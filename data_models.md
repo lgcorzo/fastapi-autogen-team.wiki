@@ -1,52 +1,69 @@
-# Data Models (Application Layer)
+---
+iso_doc_type: "Specification"
+iso_viewpoint: "ComponentView"
+type: "architecture"
+title: "Data Models & Schemas — OpenAI Chat Completions Standard"
+description: "Specification of Request and Response DTO models conforming to OpenAI API specifications."
+tags: ["data_models", "schemas", "dtos", "openai"]
+timestamp: "2026-10-01T14:00:00Z"
+generated: "agent:okf-professional-documenter"
+verified: "true"
+last_verified_commit: "297ec09"
+---
 
-All data transport models are centralized in the **Application Layer** to ensure consistent communication across the Interface, Domain, and Infrastructure.
+# Data Models & Schemas — OpenAI Chat Completions Standard
+
+> **Source**: `src/application/dtos.rs`  
+> **Conformance**: OpenAI Chat Completions Specification (v1/chat/completions).
 
 ---
 
-## 🏗️ Core Models
+## 1. Request Data Model (`Input`)
 
-The following structs are located in `src/application/dtos.rs` and are responsible for defining the OpenAI-compatible API contracts.
-
-### [Input Models]
-- **ChatCompletionRequest**: The main input structure for the `/chat/completions` endpoint.
-- **Message**: Represents individual messages in the conversation (role/content).
-- **ModelInformation**: Returned by the `/models` endpoint.
-
-### [Output Models]
-- **ChatCompletionResponse**: Used for non-streaming responses.
-- **ChatCompletionChunk**: Used for streaming (SSE) responses.
-- **Choice** / **ChoiceChunk**: Individual choices associated with completions.
-
----
-
-## 📊 Data Mapping Example
-
-```mermaid
-classDiagram
-    class ChatCompletionRequest {
-        +String model
-        +Vec messages
-        +Option bool stream
+```json
+{
+  "model": "ollama/qwen2.5:7b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Where is the deployment pipeline documented?"
     }
-    class Message {
-        +String role
-        +String content
-    }
-    class ChatCompletionResponse {
-        +String id
-        +String object
-        +i64 created
-        +String model
-        +Vec choices
-    }
-    ChatCompletionRequest "1" *-- "many" Message
-    ChatCompletionResponse "1" *-- "many" Choice
+  ],
+  "conversation_id": "conv-10294",
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "stream": true
+}
 ```
 
 ---
 
-## 🛠️ Validation Logic
-Data validation (deserialization) occurs at the **Interface Layer** before passing these models to the **Domain Layer**. This ensures that the core orchestration only processes valid, well-formed entities.
+## 2. Response Data Model (`Output`)
 
-The service uses **Serde** for high-performance JSON serialization and deserialization across all data transport objects.
+```json
+{
+  "id": "chatcmpl-8e104f21",
+  "object": "chat.completion",
+  "created": 1722443880,
+  "model": "ollama/qwen2.5:7b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The deployment pipeline is documented in Confluence space ENG-DOCS."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 18,
+    "total_tokens": 60
+  }
+}
+```
+
+---
+
+> *Related: [DTO Module](application_dtos) · [API Contracts](api_contracts)*

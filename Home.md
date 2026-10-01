@@ -1,48 +1,56 @@
-# ⚙️ FastAPI Autogen Team (Rust Refresh)
+---
+iso_doc_type: "Description"
+iso_viewpoint: "ComponentView"
+type: "module"
+title: "fastapi-autogen-team — Professional Wiki"
+description: "Enterprise documentation hub for fastapi-autogen-team microservice under ISO 42010 and 15289 standards."
+tags: ["iso42010", "okf", "home"]
+timestamp: "2026-10-01T14:00:00Z"
+generated: "agent:okf-professional-documenter"
+verified: "true"
+last_verified_commit: "297ec09"
+---
 
-Welcome to the documentation for the high-performance Rust service migration of the `fastapi-autogen-team`. This project has been fully rebuilt using **Axum**, **Rig**, and **Tokio** following **Domain-Driven Design (DDD)** principles to provide a type-safe, concurrent, and highly scalable agentic orchestration platform.
+# fastapi-autogen-team — Professional Wiki
 
-## 🎯 Project Goals
-The primary objective of this repository is to orchestrate a team of specialized AI agents to solve complex tasks involving Information Retrieval (RAG) and Issue Tracking (Jira).
-
-### Key Features
-- **🚀 DDD Architecture**: Clear separation into Interface, Application, Domain, and Infrastructure layers.
-- **🤖 Agentic Orchestration**: Uses the [Rig](https://github.com/0xPlaygrounds/rig) framework for multi-agent workflows.
-- **🔍 Advanced Search**: Integrated with R2R for vector-based RAG and Jira for project management.
-- **🛡️ Type Safety**: Full end-to-end type safety with Rust traits and structs.
+Welcome to the **fastapi-autogen-team** enterprise architecture wiki. This service implements a high-performance Rust multi-agent pipeline providing streaming OpenAI-compatible Chat Completions integrated with enterprise knowledge stores (**Jira**, **Confluence**, and **R2R GraphRAG**).
 
 ---
 
-## 🏗️ Architecture Overview
-The system follows a tiered DDD structure to decouple the web boundary, the core domain logic, and the external infrastructure tools.
+## 🏠 Quick Navigation
 
-### 🧩 Core Layers
-1. **[Interface Layer](v2_architecture#interface-layer)**: Handles HTTP requests, streaming responses, and middleware (Security/CORS).
-2. **[Application Layer](v2_architecture#application-layer)**: Defines DTOs and shared models for data transport.
-3. **[Domain Layer](v2_architecture#domain-layer)**: The orchestration heart, containing the `AgentTeam` (Planner, Searcher, QA).
-4. **[Infrastructure Layer](v2_architecture#infrastructure-layer)**: Implements concrete tools (Jira, R2R) and telemetry observers.
-
----
-
-## 🗺️ Documentation Map
-- **[System Architecture](v2_architecture)**: Detailed design decisions and workflow descriptions.
-- **[Data Models](data_models)**: Struct definitions for API inputs and agent outputs.
-- **[Module Structure](architecture_modules)**: Visual map of the Rust DDD package hierarchy.
-- **[Deployment](https://github.com/lgcorzo/fastapi-autogen-team/blob/main/README.md#usage)**: How to build, test, and deploy the service.
-
----
-
-## 📊 Interaction Diagrams
-- **[Package Hierarchy](architecture_modules)**: Visual map of the Rust module structure.
-- **[Data Relationships](data_models)**: Relationship between the primary API and Agent structs.
-- **[Sequence Flow](completion_sequence)**: Step-by-step lifecycle of a chat request through DDD layers.
+| Section | Description |
+|:---|:---|
+| [🏗️ ISO 42010 Overview](iso_42010_overview) | Architecture Description map, viewpoints, and stakeholders |
+| [🌐 System Context](system_context) | C4 Context diagram, system boundaries, and integrations |
+| [⚙️ Component Structure](component_structure) | DDD layer hierarchy and Rig tool abstractions |
+| [🔄 Runtime Sequences](runtime_sequences) | Multi-agent execution sequence and SSE token streaming |
+| [🔒 Security View](security_view) | Zero-trust trust boundaries, JWT auth, and Vault secrets |
+| [🚀 Deployment View](deployment_view) | Kubernetes topology and Prometheus monitoring |
+| [📖 Developer Guide](developer_guide) | Local setup, testing commands, and mock services |
+| [✅ Quality Evaluation](iso_25010_quality) | ISO 25010 product quality evaluation |
+| [📑 API Contracts](api_contracts) | Chat Completions endpoint specification |
+| [📚 Glossary](GLOSSARY) | Ubiquitous language and domain terminology |
+| [📑 Master Index](index) | Comprehensive index of all documentation pages |
 
 ---
 
-## ✅ Current Status
-- [x] Rust Migration (v2.0)
-- [x] DDD Structural Refactor
-- [x] Rig Integration (v0.34.0)
-- [x] Axum REST API (v0.7)
-- [x] Multi-agent Orchestration
-- [x] Integrated Unit & Integration Testing
+## 📊 Architecture at a Glance
+
+```mermaid
+graph TD
+    CLIENT["OpenAI Client / WebUI"] -->|"POST /agent/api/v1beta/chat/completions"| ROUTE["interface::http::routes"]
+    ROUTE --> HANDLER["interface::http::handlers"]
+    HANDLER --> TEAM["domain::agent::team::AgentTeam"]
+    
+    TEAM --> ROUTER["domain::agent::router::IntentRouter"]
+    ROUTER -->|"Direct Chat"| QA["Direct QA Streaming"]
+    ROUTER -->|"Knowledge Query"| TOOLS["infrastructure::tools (Jira, Confluence, R2R)"]
+    
+    TOOLS --> QA
+    QA -->|"Server-Sent Events"| CLIENT
+```
+
+---
+
+> *Related: [Component Structure](component_structure) · [Master Index](index)*
